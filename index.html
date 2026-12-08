@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Срез: Архитектура ПК</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5d6773;--ac:#2557d6;--ok:#1a7f4b;--okb:#e3f5ea;--bad:#c2332b;--badb:#fdeaea;--bd:#dfe3e8}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--card:#1d2127;--tx:#e8ebef;--mu:#9aa5b1;--ac:#7aa2ff;--ok:#5fd18f;--okb:#17301f;--bad:#ff7b72;--badb:#3a1c1a;--bd:#2f353d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:1.5rem;margin:.2em 0}.mu{color:var(--mu)}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text]{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.vs{display:flex;gap:10px}.vs button{flex:1}
+button{font:inherit;padding:11px 16px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:#fff;cursor:pointer;font-weight:600}
+button.sec{background:transparent;color:var(--ac)}button:disabled{opacity:.5}
+.q{font-weight:600;margin-bottom:8px}
+.o{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+.o input{margin-top:5px}.o.ok{background:var(--okb);border-color:var(--ok)}.o.bad{background:var(--badb);border-color:var(--bad)}
+.bar{flex-wrap:wrap;gap:4px 12px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;display:flex;justify-content:space-between;font-weight:600}
+.big{font-size:2.2rem;font-weight:700}.hid{display:none}
+.err{color:var(--bad);margin-top:8px}
+</style></head><body><div class="w">
+<div id="s1">
+<h1>Срез знаний: архитектура ПК</h1>
+<p class="mu">25 вопросов, один правильный ответ в каждом. На тест даётся 40 минут: время идёт после нажатия «Начать тест». Результат сообщит преподаватель.</p>
+<div class="c">
+<label for="nm">ФИО</label><input type="text" id="nm" autocomplete="name">
+<label for="gr">Группа</label><input type="text" id="gr">
+<label>Вариант</label>
+<div class="vs"><button id="v0">Вариант 1</button><button class="sec" id="v1">Вариант 2</button></div>
+<div class="err" id="er"></div>
+</div></div>
+<div id="s2" class="hid">
+<div class="bar"><span id="who"></span><span id="tm"></span><span id="prog"></span></div>
+<div id="qs"></div>
+<div class="vs" id="nav" style="margin-top:10px"><button class="sec" id="pv">← Назад</button><button id="nx">Далее →</button></div>
+<button id="fin" class="hid" style="width:100%;margin-top:10px">Завершить тест</button>
+<div class="err" id="er2"></div>
+</div>
+<div id="s3" class="hid">
+<div class="c"><div class="mu" id="rw"></div><div class="big" id="sc">Тест завершён</div><div id="gd" class="mu">Результат сообщит преподаватель.</div>
+<div id="st" class="c" style="margin:12px 0">Отправка результата…</div>
+<a id="snd" class="hid" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:12px;border-radius:8px;background:var(--ac);color:#fff;font-weight:600;margin-bottom:10px">Отправить вручную через форму</a>
+<button class="sec" id="cp" style="margin-top:10px">Скопировать мои ответы</button> <span class="mu" id="cpm"></span></div>
+
+</div>
+</div>
+<script>
+const DATA=[[{"q": "Что означает аббревиатура ПК?", "o": ["Персональный компонент", "Персональный компьютер", "Программный калькулятор", "Пользовательский контроллер"]}, {"q": "Кто считается «отцом» персонального компьютера?", "o": ["Стив Джобс", "Билл Гейтс", "Алан Тьюринг", "Чарльз Бэббидж"]}, {"q": "Основное назначение процессора:", "o": ["Хранение данных", "Выполнение вычислений и управление работой ПК", "Вывод изображения", "Передача данных в сеть"]}, {"q": "Что означает термин «архитектура ПК»?", "o": ["Конструкция корпуса", "Программная оболочка", "Взаимосвязь компонентов компьютера", "Схема сети"]}, {"q": "Какой тип памяти является энергозависимым?", "o": ["ROM", "HDD", "RAM", "SSD"]}, {"q": "Как расшифровывается RAM?", "o": ["Random Access Memory", "Read Any Memory", "Ready Access Module", "Rapid Application Memory"]}, {"q": "ROM используется для:", "o": ["Хранения временных данных", "Постоянного хранения прошивки", "Вывода графики", "Архивирования файлов"]}, {"q": "Что такое кэш-память?", "o": ["Основное хранилище", "Быстрая промежуточная память процессора", "Системный накопитель", "Сетевая память"]}, {"q": "Какой тип видеокарты встроен в процессор?", "o": ["Дискретная", "Виртуальная", "Интегрированная", "Внешняя"]}, {"q": "Что такое HDD?", "o": ["Твердотельный накопитель", "Жесткий диск", "Оперативная память", "Видеопамять"]}, {"q": "Какой интерфейс используется для подключения SSD?", "o": ["AGP", "PCI", "SATA", "LPT"]}, {"q": "Какой тип накопителя самый быстрый?", "o": ["HDD", "SSD", "NVMe", "CD-ROM"]}, {"q": "Что обозначает аббревиатура PCIe?", "o": ["Peripheral Component Interconnect Express", "Parallel Computer Integration Extension", "Processor Control Interface Engine", "Personal Component Integration"]}, {"q": "Где хранятся настройки BIOS?", "o": ["На HDD", "В CMOS-памяти", "В оперативной памяти", "В SSD"]}, {"q": "Что делает блок питания ПК?", "o": ["Передает данные", "Преобразует и распределяет напряжение", "Хранит энергию", "Поддерживает охлаждение"]}, {"q": "Основная функция материнской платы —", "o": ["Увеличение производительности", "Объединение всех компонентов ПК", "Охлаждение процессора", "Хранение программ"]}, {"q": "Какой форм-фактор материнской платы самый компактный?", "o": ["ATX", "MicroATX", "Mini-ITX", "E-ATX"]}, {"q": "Что такое чипсет?", "o": ["Процессор", "Набор микросхем для связи компонентов", "Тип памяти", "Слот расширения"]}, {"q": "Какая характеристика процессора наиболее важна?", "o": ["Цвет корпуса", "Количество ядер", "Размер вентилятора", "Тип видеокарты"]}, {"q": "Какой компонент отвечает за обработку графики?", "o": ["RAM", "GPU", "PSU", "SSD"]}, {"q": "Какой тип видеопамяти используется чаще всего?", "o": ["DDR3", "GDDR5/6", "SRAM", "Flash"]}, {"q": "Что из перечисленного не относится к периферии?", "o": ["Принтер", "Клавиатура", "Процессор", "Сканер"]}, {"q": "Какой интерфейс применяется для подключения жёсткого диска?", "o": ["VGA", "HDMI", "SATA", "RJ-45"]}, {"q": "Что делает BIOS?", "o": ["Управляет сетью", "Инициализирует оборудование при запуске ПК", "Проводит обновления", "Отвечает за хранение данных"]}, {"q": "Что означает UEFI?", "o": ["Universal Extensible Firmware Interface", "Unified Electronic Firmware Interface", "Universal Environment for Integration", "Unique Engine for Input"]}], [{"q": "Что такое персональный компьютер?", "o": ["Мобильное устройство", "Универсальная машина для обработки данных одного пользователя", "Игровая приставка", "Сервер"]}, {"q": "Кто создал первый программируемый компьютер?", "o": ["Стив Возняк", "Алан Тьюринг", "Джон фон Нейман", "Билл Гейтс"]}, {"q": "Основные части ПК —", "o": ["Монитор, мышь, клавиатура", "Процессор, память, устройства ввода-вывода", "Принтер, сканер, модем", "BIOS и ОС"]}, {"q": "Что делает процессор?", "o": ["Хранит файлы", "Выполняет команды программ", "Обеспечивает питание", "Отображает графику"]}, {"q": "Что относится к аппаратному обеспечению?", "o": ["Программы", "Устройства и компоненты", "Алгоритмы", "Операционные системы"]}, {"q": "Что такое RAM?", "o": ["Память для постоянного хранения данных", "Память быстрого доступа", "Видеопамять", "BIOS"]}, {"q": "Как называется постоянная память ПК?", "o": ["ROM", "RAM", "HDD", "Cache"]}, {"q": "Для чего предназначена кэш-память?", "o": ["Для долговременного хранения", "Для ускорения обмена между CPU и RAM", "Для архивации данных", "Для графики"]}, {"q": "Что отличает интегрированную видеокарту?", "o": ["Устанавливается отдельно", "Встроена в процессор или материнскую плату", "Работает без драйверов", "Не имеет видеопамяти"]}, {"q": "Что делает дискретная видеокарта?", "o": ["Управляет питанием", "Выполняет графические расчёты", "Хранит системные файлы", "Контролирует сеть"]}, {"q": "Что представляет собой HDD?", "o": ["Механический накопитель", "Оптический диск", "Твердотельная память", "Карта памяти"]}, {"q": "SSD отличается от HDD тем, что:", "o": ["Медленнее", "Не содержит подвижных частей", "Не хранит данные", "Работает только с ноутбуками"]}, {"q": "NVMe — это:", "o": ["Тип памяти", "Протокол обмена с SSD", "Процессор", "BIOS"]}, {"q": "Интерфейс SATA используется для:", "o": ["Подключения монитора", "Подключения накопителей", "Подключения сети", "Подключения клавиатуры"]}, {"q": "PCIe служит для подключения:", "o": ["Процессоров", "Устройств расширения", "Памяти", "Монитора"]}, {"q": "Какой элемент соединяет все компоненты ПК?", "o": ["Корпус", "Материнская плата", "SSD", "Процессор"]}, {"q": "Что определяет чипсет материнской платы?", "o": ["Цвет платы", "Совместимость с процессором и памятью", "Размер корпуса", "Версию ОС"]}, {"q": "Какой форм-фактор самый крупный?", "o": ["Mini-ITX", "MicroATX", "ATX", "E-ATX"]}, {"q": "Как называется разъём для процессора?", "o": ["Port", "Socket", "Slot", "Chip"]}, {"q": "Что делает блок питания?", "o": ["Управляет вентилятором", "Преобразует напряжение для компонентов", "Хранит энергию", "Контролирует сеть"]}, {"q": "Что означает BIOS?", "o": ["Basic Input Output System", "Binary Integrated Operation Scheme", "Base Information Output Server", "Basic Interactive OS"]}, {"q": "Что выполняет POST-тест?", "o": ["Проверяет оборудование при включении", "Устанавливает драйверы", "Запускает ОС", "Архивирует файлы"]}, {"q": "Где хранятся настройки BIOS?", "o": ["В ОЗУ", "В CMOS", "На HDD", "В SSD"]}, {"q": "Что делает термопаста?", "o": ["Защищает от влаги", "Передаёт тепло между процессором и кулером", "Питает процессор", "Изолирует контакты"]}, {"q": "Что такое драйвер?", "o": ["Устройство", "Программа для связи оборудования с ОС", "Операционная система", "Архиватор"]}]];
+let V=0,sel=[],t0=0;
+const $=id=>document.getElementById(id);
+let chosen=0;
+function pick(i){chosen=i;$('v0').className=i==0?'':'sec';$('v1').className=i==1?'':'sec'}
+$('v0').onclick=()=>pick(0);$('v1').onclick=()=>pick(1);
+function start(){
+  const n=$('nm').value.trim(),g=$('gr').value.trim();
+  if(!n||!g){$('er').textContent='Введите ФИО и группу';return}
+  V=chosen;sel=Array(DATA[V].length).fill(-1);t0=Date.now();
+  $('who').textContent=n+' · '+g+' · вариант '+(V+1);
+  const box=$('qs');box.innerHTML='';
+  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  sh([...Array(DATA[V].length).keys()]).forEach((i,pos)=>{
+    const q=DATA[V][i];
+    const d=document.createElement('div');d.className='c';
+    d.innerHTML='<div class="q">'+(pos+1)+'. '+esc(q.q)+'</div>'+sh([0,1,2,3].slice(0,q.o.length)).map((oi,j)=>'<label class="o"><input type="radio" name="q'+i+'" value="'+oi+'"><span>'+'ABCD'[j]+') '+esc(q.o[oi])+'</span></label>').join('');
+    d.querySelectorAll('input').forEach(r=>r.onchange=()=>{sel[i]=+r.value;upd()});
+    box.appendChild(d)});
+  $('s1').classList.add('hid');$('s2').classList.remove('hid');show(0);
+  deadline=Date.now()+40*60000;tmr=setInterval(tick,1000);tick();
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+let cur=0,tmr,deadline,finished=false;
+function tick(){const r=Math.max(0,deadline-Date.now()),m=Math.floor(r/60000),x=Math.floor(r%60000/1000);$('tm').textContent='⏱ '+m+':'+String(x).padStart(2,'0');$('tm').style.color=r<300000?'var(--bad)':'';if(r<=0)finish(true)}
+function upd(){$('prog').textContent='Вопрос '+(cur+1)+' из '+sel.length+' · отвечено '+sel.filter(x=>x>=0).length}
+function show(i){cur=i;const last=i===sel.length-1;
+  [...$('qs').children].forEach((d,k)=>d.classList.toggle('hid',k!==i));
+  $('pv').disabled=i===0;$('nx').classList.toggle('hid',last);$('fin').classList.toggle('hid',!last);
+  $('pv').style.flex=last?'0 0 100%':'';upd();scrollTo(0,0)}
+$('pv').onclick=()=>show(cur-1);$('nx').onclick=()=>show(cur+1);
+// Start button
+const sb=document.createElement('button');sb.textContent='Начать тест';sb.style.cssText='width:100%;margin-top:14px';sb.onclick=start;document.querySelector('#s1 .c').appendChild(sb);
+$('fin').onclick=()=>{
+  const miss=sel.filter(x=>x<0).length;
+  if(miss&&!$('fin').dataset.c){$('er2').textContent='Не отвечено вопросов: '+miss+'. Нажмите «Завершить тест» ещё раз, чтобы завершить с пропусками.';$('fin').dataset.c=1;return}
+    finish(false)};
+function finish(auto){
+  if(finished)return;finished=true;clearInterval(tmr);
+  if(auto)$('gd').textContent='Время вышло (40 минут). Ответы отправлены автоматически. Результат сообщит преподаватель.';
+  const N=DATA[V].length,nm=$('nm').value.trim(),grp=$('gr').value.trim(),q=encodeURIComponent;
+  const code=sel.map(x=>x<0?'-':'ABCD'[x]).join('');
+  $('rw').textContent=$('who').textContent;
+  window._res=$('who').textContent+' — ответы: '+code;
+  const vals={'entry.928830936':nm,'entry.472845175':grp,'entry.1578165357':String(V+1),'entry.792181102':code};
+  $('snd').href='https://docs.google.com/forms/d/e/1FAIpQLSeIAsQmJ9OV9hKy_3_Uaa3nuFO46ChaWFiiRqAkP9or-kZjpw/viewform?usp=pp_url&'+Object.keys(vals).map(k=>k+'='+q(vals[k])).join('&');
+  send(vals);
+  $('s2').classList.add('hid');$('s3').classList.remove('hid');scrollTo(0,0);
+};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(window._res);$('cpm').textContent='Скопировано'}catch(e){$('cpm').textContent=window._res}};
+
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeIAsQmJ9OV9hKy_3_Uaa3nuFO46ChaWFiiRqAkP9or-kZjpw/formResponse';
+function send(vals,n){
+  n=n||1;$('st').textContent='Отправка результата…';
+  fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams(vals)}).then(()=>{
+    $('st').textContent='✅ Ответы отправлены преподавателю. Можно закрыть страницу.';$('snd').classList.add('hid');
+  }).catch(()=>{
+    if(n<3){setTimeout(()=>send(vals,n+1),1500)}
+    else{$('st').textContent='⚠ Не удалось отправить автоматически (нет интернета). Нажмите кнопку ниже или сообщите результат преподавателю.';$('snd').classList.remove('hid')}
+  });
+}
+pick(0);
+</script></body></html>
