@@ -39,8 +39,7 @@ button.sec{background:transparent;color:var(--ac)}button:disabled{opacity:.5}
 </div>
 <div id="s3" class="hid">
 <div class="c"><div class="mu" id="rw"></div><div class="big" id="sc">Тест завершён</div><div id="gd" class="mu">Результат сообщит преподаватель.</div>
-<div id="st" class="c" style="margin:12px 0">Отправка результата…</div>
-<button class="sec" id="cp" style="margin-top:10px">Скопировать мои ответы</button> <span class="mu" id="cpm"></span></div>
+<div id="st" class="c" style="margin:12px 0">Отправка результата…</div></div>
 
 </div>
 </div>
@@ -88,12 +87,10 @@ function finish(auto){
   const N=DATA[V].length,nm=$('nm').value.trim(),grp=$('gr').value.trim(),q=encodeURIComponent;
   const code=sel.map(x=>x<0?'-':'ABCD'[x]).join('');
   $('rw').textContent=$('who').textContent;
-  window._res=$('who').textContent+' — ответы: '+code;
   const vals={'entry.928830936':nm,'entry.472845175':grp,'entry.1578165357':String(V+1),'entry.792181102':code};
   send(vals);
   $('s2').classList.add('hid');$('s3').classList.remove('hid');scrollTo(0,0);
 };
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(window._res);$('cpm').textContent='Скопировано'}catch(e){$('cpm').textContent=window._res}};
 
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeIAsQmJ9OV9hKy_3_Uaa3nuFO46ChaWFiiRqAkP9or-kZjpw/formResponse';
 function send(vals,n){
@@ -102,7 +99,7 @@ function send(vals,n){
     $('st').textContent='✅ Ответы отправлены преподавателю. Можно закрыть страницу.';
   }).catch(()=>{
     if(n<3){setTimeout(()=>send(vals,n+1),1500)}
-    else{$('st').textContent='⚠ Не удалось отправить автоматически (нет интернета). Проверьте подключение, нажмите «Скопировать мои ответы» и отправьте их преподавателю.'}
+    else{$('st').textContent='⚠ Не удалось отправить автоматически (нет интернета). Проверьте подключение к интернету и сообщите преподавателю.'}
   });
 }
 pick(0);
