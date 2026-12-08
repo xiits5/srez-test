@@ -40,7 +40,6 @@ button.sec{background:transparent;color:var(--ac)}button:disabled{opacity:.5}
 <div id="s3" class="hid">
 <div class="c"><div class="mu" id="rw"></div><div class="big" id="sc">Тест завершён</div><div id="gd" class="mu">Результат сообщит преподаватель.</div>
 <div id="st" class="c" style="margin:12px 0">Отправка результата…</div>
-<a id="snd" class="hid" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:12px;border-radius:8px;background:var(--ac);color:#fff;font-weight:600;margin-bottom:10px">Отправить вручную через форму</a>
 <button class="sec" id="cp" style="margin-top:10px">Скопировать мои ответы</button> <span class="mu" id="cpm"></span></div>
 
 </div>
@@ -91,7 +90,6 @@ function finish(auto){
   $('rw').textContent=$('who').textContent;
   window._res=$('who').textContent+' — ответы: '+code;
   const vals={'entry.928830936':nm,'entry.472845175':grp,'entry.1578165357':String(V+1),'entry.792181102':code};
-  $('snd').href='https://docs.google.com/forms/d/e/1FAIpQLSeIAsQmJ9OV9hKy_3_Uaa3nuFO46ChaWFiiRqAkP9or-kZjpw/viewform?usp=pp_url&'+Object.keys(vals).map(k=>k+'='+q(vals[k])).join('&');
   send(vals);
   $('s2').classList.add('hid');$('s3').classList.remove('hid');scrollTo(0,0);
 };
@@ -101,10 +99,10 @@ const FORM='https://docs.google.com/forms/d/e/1FAIpQLSeIAsQmJ9OV9hKy_3_Uaa3nuFO4
 function send(vals,n){
   n=n||1;$('st').textContent='Отправка результата…';
   fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams(vals)}).then(()=>{
-    $('st').textContent='✅ Ответы отправлены преподавателю. Можно закрыть страницу.';$('snd').classList.add('hid');
+    $('st').textContent='✅ Ответы отправлены преподавателю. Можно закрыть страницу.';
   }).catch(()=>{
     if(n<3){setTimeout(()=>send(vals,n+1),1500)}
-    else{$('st').textContent='⚠ Не удалось отправить автоматически (нет интернета). Нажмите кнопку ниже или сообщите результат преподавателю.';$('snd').classList.remove('hid')}
+    else{$('st').textContent='⚠ Не удалось отправить автоматически (нет интернета). Проверьте подключение, нажмите «Скопировать мои ответы» и отправьте их преподавателю.'}
   });
 }
 pick(0);
